@@ -1,0 +1,36 @@
+name: "build action"
+description: "performs source code tests and source build"
+
+runs:
+    using: "composite"
+
+    steps:
+        - name: Install Dependencies
+          shell: bash
+          run: |
+              echo Installing Dependencies
+              npm ci
+
+        - name: Run Source Check
+          shell: bash
+          run: |
+              echo Running Source Check 
+              npm run check:src
+
+        - name: Run Linter
+          shell: bash
+          run: |
+              echo Running Linter
+              npx eslint "src/**/*.{ts,tsx,js,jsx,cjs,mjs}"
+
+        - name: Run Format Check
+          shell: bash
+          run: |
+              echo Running Format Check
+              npx prettier --check src/**
+
+        - name: Run Build
+          shell: bash
+          run: |
+              echo Building the package
+              npm run build

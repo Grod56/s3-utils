@@ -1,0 +1,78 @@
+{
+	"name": "@grod56/s3-utils",
+	"version": "1.0.0",
+	"description": "Personal utilities for working with S3 in my node projects",
+	"keywords": [
+		"s3",
+		"typescript",
+		"utilities",
+		"node"
+	],
+	"homepage": "https://github.com/Grod56/s3-utils#readme",
+	"bugs": {
+		"url": "https://github.com/Grod56/s3-utils/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Grod56/s3-utils.git"
+	},
+	"license": "MIT",
+	"author": "Garikai Gumbo",
+	"type": "module",
+	"module": "./dist/index.mjs",
+	"main": "./dist/index.cjs",
+	"types": "./dist/index.d.ts",
+	"files": [
+		"dist/**/*"
+	],
+	"exports": {
+		".": {
+			"import": "./dist/index.mjs",
+			"require": "./dist/index.cjs",
+			"types": "./dist/index.d.ts"
+		}
+	},
+	"scripts": {
+		"clean": "del-cli ./dist",
+		"build": "npm run clean && rollup -c",
+		"prepack": "npm run build",
+		"prepublishOnly": "npm test",
+		"test": "jest --passWithNoTests",
+		"test:cov": "jest --passWithNoTests --coverage --coverageReporters='json-summary' --coverageProvider='v8'",
+		"lint:native": "tsc --noEmit",
+		"format": "npx prettier --write .",
+		"check:src": "npm run lint:native && npm run test"
+	},
+	"dependencies": {
+		"@aws-sdk/client-s3": "^3.1111.0",
+		"@aws-sdk/credential-provider-node": "^3.972.80",
+		"@aws-sdk/s3-request-presigner": "^3.1111.0"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@rollup/plugin-typescript": "^12.1.2",
+		"@testing-library/dom": "^10.4.0",
+		"@testing-library/jest-dom": "^6.6.3",
+		"@testing-library/react": "^16.3.0",
+		"@types/jest": "^29.5.14",
+		"@types/node": "^22.19.17",
+		"@types/react": "^19.1.4",
+		"del-cli": "^6.0.0",
+		"eslint": "^10.17.0",
+		"eslint-config-prettier": "^10.2.0",
+		"eslint-plugin-react-hooks": "^7.1.1",
+		"globals": "^17.6.0",
+		"jest": "^29.7.0",
+		"jest-environment-jsdom": "^29.7.0",
+		"prettier": "^3.10.3",
+		"rollup": "^4.40.2",
+		"rollup-plugin-delete": "^3.0.1",
+		"rollup-plugin-dts": "^6.2.1",
+		"rollup-plugin-sourcemaps": "^0.6.3",
+		"ts-jest": "^29.3.4",
+		"ts-node": "^10.9.2",
+		"tslib": "^2.8.1",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.78.0"
+	}
+}

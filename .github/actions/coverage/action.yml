@@ -1,0 +1,18 @@
+name: "coverage action"
+description: "performs source code tests with coverage"
+
+runs:
+    using: "composite"
+
+    steps:
+        - name: Install Package Dependencies
+          shell: bash
+          run: |
+              echo Installing Package Dependencies 
+              npm ci
+
+        - name: Run Coverage
+          shell: bash
+          run: |
+              echo Running Coverage
+              npm run test:cov
