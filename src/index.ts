@@ -31,14 +31,14 @@ export function getS3Client(
 
 export async function getPresignedUrl(
 	fileName: string,
-	folder: string,
 	contentType: string,
 	client: S3Client,
 	bucket: string,
+	filePath?: string,
 ) {
 	const command = new PutObjectCommand({
 		Bucket: bucket,
-		Key: `${folder}/${fileName}`,
+		Key: `${filePath ? `${filePath}/` : ""}${fileName}`,
 		ContentType: contentType,
 	});
 	return await getSignedUrl(client, command, { expiresIn: 3600 });
